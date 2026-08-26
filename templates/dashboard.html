@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AuraHome AI{% endblock %}
+
+{% block content %}
+<div class="dashboard-header animated fadeIn">
+    <div class="header-titles">
+        <h1 class="page-title">Market Dashboard</h1>
+        <p class="page-subtitle">Real-time insights and statistics on Indian real estate markets powered by AI</p>
+    </div>
+    <div class="header-date">
+        <i class="fa-regular fa-calendar"></i>
+        <span id="current-date">August 2026</span>
+    </div>
+</div>
+
+<!-- KPI Cards Row -->
+<div class="kpi-grid animated fadeIn" style="animation-delay: 0.1s;">
+    <div class="kpi-card glass">
+        <div class="kpi-icon-container price-kpi">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-title">Average Property Price</span>
+            <h3 class="kpi-value" id="stat-avg-price">₹ --</h3>
+            <span class="kpi-trend positive"><i class="fa-solid fa-arrow-up-right"></i> +4.2% YoY</span>
+        </div>
+    </div>
+    
+    <div class="kpi-card glass">
+        <div class="kpi-icon-container rate-kpi">
+            <i class="fa-solid fa-chart-area"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-title">Avg Price per SqFt</span>
+            <h3 class="kpi-value" id="stat-avg-rate">₹ --</h3>
+            <span class="kpi-trend positive"><i class="fa-solid fa-arrow-up-right"></i> +6.8% YoY</span>
+        </div>
+    </div>
+    
+    <div class="kpi-card glass">
+        <div class="kpi-icon-container listings-kpi">
+            <i class="fa-solid fa-house-chimney-window"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-title">Total Active Listings</span>
+            <h3 class="kpi-value" id="stat-total-listings">--</h3>
+            <span class="kpi-trend neutral"><i class="fa-solid fa-arrows-left-right"></i> Stable</span>
+        </div>
+    </div>
+    
+    <div class="kpi-card glass">
+        <div class="kpi-icon-container premium-kpi">
+            <i class="fa-solid fa-gem"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-title">Premium Listings (>2Cr)</span>
+            <h3 class="kpi-value" id="stat-premium-ratio">--</h3>
+            <span class="kpi-trend positive"><i class="fa-solid fa-arrow-up-right"></i> +2.1% MoM</span>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="charts-grid animated fadeIn" style="animation-delay: 0.2s;">
+    <!-- Chart Card 1: Rate by City -->
+    <div class="chart-card glass">
+        <div class="chart-header">
+            <h4 class="chart-title">Average Square Foot Rates by City</h4>
+            <span class="chart-subtitle">Pricing density across metro regions</span>
+        </div>
+        <div class="chart-body">
+            <canvas id="chart-city-rates"></canvas>
+        </div>
+    </div>
+    
+    <!-- Chart Card 2: BHK and Furnishing -->
+    <div class="chart-card glass">
+        <div class="chart-header">
+            <h4 class="chart-title">Configuration Distribution (BHK)</h4>
+            <span class="chart-subtitle">Market share of apartment sizes</span>
+        </div>
+        <div class="chart-body compact">
+            <canvas id="chart-bhk-dist"></canvas>
+        </div>
+    </div>
+    
+    <!-- Chart Card 3: Property Types -->
+    <div class="chart-card glass">
+        <div class="chart-header">
+            <h4 class="chart-title">Property Types Breakdown</h4>
+            <span class="chart-subtitle">Listings distribution by category</span>
+        </div>
+        <div class="chart-body compact">
+            <canvas id="chart-type-dist"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Properties Section -->
+<div class="featured-section animated fadeIn" style="animation-delay: 0.3s;">
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">AuraHome Featured Picks</h2>
+            <p class="section-subtitle">Verified premium listings selected based on price efficiency and market rating</p>
+        </div>
+        <a href="{{ url_for('listings_page') }}" class="btn btn-secondary">
+            View All Listings <i class="fa-solid fa-arrow-right icon-right"></i>
+        </a>
+    </div>
+    
+    <div class="properties-grid" id="featured-properties-container">
+        <!-- Spinner placeholder -->
+        <div class="loading-spinner-container">
+            <div class="spinner"></div>
+            <p>Fetching curated market properties...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize Dashboard Analytics on load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof initDashboard === 'function') {
+            initDashboard();
+        }
+    });
+</script>
+{% endblock %}

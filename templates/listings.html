@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Properties | AuraHome AI{% endblock %}
+
+{% block content %}
+<div class="listings-layout animated fadeIn">
+    <!-- Filter Sidebar -->
+    <aside class="filter-sidebar glass">
+        <div class="filter-header">
+            <h3 class="filter-title"><i class="fa-solid fa-sliders"></i> Filter Properties</h3>
+            <button class="btn-text" id="btn-reset-filters">Reset All</button>
+        </div>
+        
+        <form id="filter-form" class="filter-form">
+            <!-- City Selection -->
+            <div class="filter-group">
+                <label for="filter-city" class="filter-label">City</label>
+                <div class="select-container">
+                    <select id="filter-city" name="city">
+                        <option value="">All Cities</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Locality Selection -->
+            <div class="filter-group">
+                <label for="filter-locality" class="filter-label">Locality</label>
+                <div class="select-container">
+                    <select id="filter-locality" name="locality" disabled>
+                        <option value="">Select Locality (Choose City first)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Property Type -->
+            <div class="filter-group">
+                <label for="filter-type" class="filter-label">Property Type</label>
+                <div class="select-container">
+                    <select id="filter-type" name="property_type">
+                        <option value="">All Types</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Independent House">Independent House</option>
+                        <option value="Penthouse">Penthouse</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- BHK configuration -->
+            <div class="filter-group">
+                <label class="filter-label">Bedrooms (BHK)</label>
+                <div class="button-toggle-group">
+                    <input type="radio" id="bhk-all" name="bhk" value="" checked>
+                    <label for="bhk-all">All</label>
+                    
+                    <input type="radio" id="bhk-1" name="bhk" value="1">
+                    <label for="bhk-1">1</label>
+                    
+                    <input type="radio" id="bhk-2" name="bhk" value="2">
+                    <label for="bhk-2">2</label>
+                    
+                    <input type="radio" id="bhk-3" name="bhk" value="3">
+                    <label for="bhk-3">3</label>
+                    
+                    <input type="radio" id="bhk-4" name="bhk" value="4">
+                    <label for="bhk-4">4+</label>
+                </div>
+            </div>
+            
+            <!-- Furnishing -->
+            <div class="filter-group">
+                <label class="filter-label">Furnishing Status</label>
+                <div class="select-container">
+                    <select id="filter-furnishing" name="furnishing">
+                        <option value="">All Furnishings</option>
+                        <option value="Unfurnished">Unfurnished</option>
+                        <option value="Semi-Furnished">Semi-Furnished</option>
+                        <option value="Fully Furnished">Fully Furnished</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Price Range (Lakhs) -->
+            <div class="filter-group">
+                <label class="filter-label">Budget Range (Lakhs)</label>
+                <div class="range-inputs">
+                    <input type="number" id="filter-min-price" name="min_price" placeholder="Min (Lakhs)" min="0" class="num-input">
+                    <span class="range-sep">to</span>
+                    <input type="number" id="filter-max-price" name="max_price" placeholder="Max (Lakhs)" min="0" class="num-input">
+                </div>
+            </div>
+            
+            <!-- Area Range (SqFt) -->
+            <div class="filter-group">
+                <label class="filter-label">Area (Sq. Ft.)</label>
+                <div class="range-inputs">
+                    <input type="number" id="filter-min-area" name="min_area" placeholder="Min SqFt" min="0" class="num-input">
+                    <span class="range-sep">to</span>
+                    <input type="number" id="filter-max-area" name="max_area" placeholder="Max SqFt" min="0" class="num-input">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full-width">
+                <i class="fa-solid fa-magnifying-glass"></i> Apply Filters
+            </button>
+        </form>
+    </aside>
+    
+    <!-- Main Listing Grid -->
+    <section class="listings-content">
+        <div class="listings-content-header">
+            <div class="results-info">
+                <h2 class="search-results-title"><span id="results-count">0</span> Properties Found</h2>
+                <p class="search-results-desc">Showing verified properties matching your requirements</p>
+            </div>
+            <div class="listings-sorting">
+                <label for="sort-select">Sort By:</label>
+                <div class="select-container compact">
+                    <select id="sort-select">
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="area-desc">Size: Large to Small</option>
+                        <option value="age-asc">Newest First</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Grid list of property cards -->
+        <div class="properties-grid" id="listings-grid-container">
+            <!-- Loaded dynamically with JavaScript -->
+        </div>
+        
+        <!-- Pagination controls -->
+        <div class="pagination-container" id="pagination-controls-container">
+            <!-- Loaded dynamically with JavaScript -->
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize Listings page filters and fetch on load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof initListings === 'function') {
+            initListings();
+        }
+    });
+</script>
+{% endblock %}

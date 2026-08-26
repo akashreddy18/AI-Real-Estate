@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AuraHome AI | Premium Indian Real Estate Platform{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-hotel logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">AuraHome</span>
+                    <span class="brand-tagline">AI Real Estate</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.path == '/' %}active{% endif %}" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-line nav-icon"></i>
+                    <span>Market Dashboard</span>
+                </a>
+                <a href="{{ url_for('listings_page') }}" class="nav-item {% if request.path == '/listings' %}active{% endif %}" id="nav-listings">
+                    <i class="fa-solid fa-search nav-icon"></i>
+                    <span>Browse Properties</span>
+                </a>
+                <a href="{{ url_for('predict_page') }}" class="nav-item {% if request.path == '/predict' %}active{% endif %}" id="nav-predict">
+                    <i class="fa-solid fa-wand-magic-sparkles nav-icon"></i>
+                    <span>AI Price Predictor</span>
+                </a>
+                <a href="{{ url_for('recommend_page') }}" class="nav-item {% if request.path == '/recommendations' %}active{% endif %}" id="nav-recommend">
+                    <i class="fa-solid fa-thumbs-up nav-icon"></i>
+                    <span>AI Recommendations</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Akash Sharma</span>
+                        <span class="user-role">Premium Client</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search search-bar-icon"></i>
+                    <input type="text" placeholder="Search locations, builders, projects..." class="search-bar-input">
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn notifications-btn" title="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <button class="action-btn theme-toggle-btn" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="header-divider"></div>
+                    <div class="platform-badge">
+                        <span class="status-indicator online"></span>
+                        <span class="badge-text">AI Model v1.2</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content Injection -->
+            <div class="content-body">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <!-- Comparison Drawer -->
+    <div class="comparison-drawer" id="comparison-drawer">
+        <div class="drawer-header">
+            <h4><i class="fa-solid fa-code-compare"></i> Compare Properties (<span id="compare-count">0</span>/3)</h4>
+            <button class="btn-close-drawer" id="btn-close-drawer" title="Close"><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+        <div class="drawer-items" id="compare-items-list">
+            <!-- Dynamically populated -->
+        </div>
+        <div class="drawer-actions">
+            <button class="btn btn-secondary" id="btn-clear-compare">Clear</button>
+            <button class="btn btn-primary" id="btn-compare-now" disabled>Compare Now</button>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div class="comparison-modal" id="comparison-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-code-compare"></i> Property Comparison Matrix</h3>
+                <button class="btn-close-modal" id="btn-close-modal" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="comparison-matrix-container">
+                <!-- Dynamically populated table -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

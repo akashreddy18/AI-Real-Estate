@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}AI Price Predictor | AuraHome AI{% endblock %}
+
+{% block content %}
+<div class="predictor-layout animated fadeIn">
+    <!-- Form Inputs Panel -->
+    <div class="predictor-card-container glass">
+        <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Price Estimator</h2>
+            <p class="card-subtitle">Input property specifications to receive a real-time machine learning valuation</p>
+        </div>
+        
+        <form id="prediction-form" class="predictor-form">
+            <div class="form-grid">
+                <!-- City -->
+                <div class="form-group">
+                    <label for="predict-city" class="form-label">City *</label>
+                    <div class="select-container">
+                        <select id="predict-city" name="City" required>
+                            <option value="" disabled selected>Select City</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Delhi NCR">Delhi NCR</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Chennai">Chennai</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Locality -->
+                <div class="form-group">
+                    <label for="predict-locality" class="form-label">Locality *</label>
+                    <div class="select-container">
+                        <select id="predict-locality" name="Locality" required disabled>
+                            <option value="" disabled selected>Select Locality</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Property Type -->
+                <div class="form-group">
+                    <label for="predict-type" class="form-label">Property Type *</label>
+                    <div class="select-container">
+                        <select id="predict-type" name="Property_Type" required>
+                            <option value="" disabled selected>Select Type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Independent House">Independent House</option>
+                            <option value="Penthouse">Penthouse</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Furnishing -->
+                <div class="form-group">
+                    <label for="predict-furnishing" class="form-label">Furnishing Status *</label>
+                    <div class="select-container">
+                        <select id="predict-furnishing" name="Furnishing" required>
+                            <option value="" disabled selected>Select Furnishing</option>
+                            <option value="Unfurnished">Unfurnished</option>
+                            <option value="Semi-Furnished">Semi-Furnished</option>
+                            <option value="Fully Furnished">Fully Furnished</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Area SqFt -->
+                <div class="form-group">
+                    <label for="predict-area" class="form-label">Super Built-up Area (Sq. Ft.) *</label>
+                    <input type="number" id="predict-area" name="Area_SqFt" placeholder="e.g. 1200" min="200" max="15000" class="text-input" required>
+                </div>
+                
+                <!-- Property Age -->
+                <div class="form-group">
+                    <label for="predict-age" class="form-label">Property Age (Years) *</label>
+                    <input type="number" id="predict-age" name="Property_Age" placeholder="e.g. 3 (0 for new project)" min="0" max="50" class="text-input" required>
+                </div>
+                
+                <!-- BHK -->
+                <div class="form-group">
+                    <label class="form-label">Configuration (BHK) *</label>
+                    <div class="button-toggle-group font-compact">
+                        <input type="radio" id="predict-bhk-1" name="BHK" value="1" required>
+                        <label for="predict-bhk-1">1 BHK</label>
+                        
+                        <input type="radio" id="predict-bhk-2" name="BHK" value="2" checked>
+                        <label for="predict-bhk-2">2 BHK</label>
+                        
+                        <input type="radio" id="predict-bhk-3" name="BHK" value="3">
+                        <label for="predict-bhk-3">3 BHK</label>
+                        
+                        <input type="radio" id="predict-bhk-4" name="BHK" value="4">
+                        <label for="predict-bhk-4">4 BHK</label>
+                        
+                        <input type="radio" id="predict-bhk-5" name="BHK" value="5">
+                        <label for="predict-bhk-5">5+ BHK</label>
+                    </div>
+                </div>
+                
+                <!-- Bathrooms -->
+                <div class="form-group">
+                    <label class="form-label">Bathrooms *</label>
+                    <div class="button-toggle-group font-compact">
+                        <input type="radio" id="predict-bath-1" name="Bathrooms" value="1" required>
+                        <label for="predict-bath-1">1 Bath</label>
+                        
+                        <input type="radio" id="predict-bath-2" name="Bathrooms" value="2" checked>
+                        <label for="predict-bath-2">2 Bath</label>
+                        
+                        <input type="radio" id="predict-bath-3" name="Bathrooms" value="3">
+                        <label for="predict-bath-3">3 Bath</label>
+                        
+                        <input type="radio" id="predict-bath-4" name="Bathrooms" value="4">
+                        <label for="predict-bath-4">4 Bath</label>
+                        
+                        <input type="radio" id="predict-bath-5" name="Bathrooms" value="5">
+                        <label for="predict-bath-5">5+</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full-width btn-large" id="btn-predict">
+                <i class="fa-solid fa-calculator"></i> Run AI Price Estimation
+            </button>
+        </form>
+    </div>
+    
+    <!-- Prediction Results Output Panel -->
+    <div class="predictor-results-panel">
+        <!-- Empty / Welcome state -->
+        <div class="results-empty-state glass active" id="results-empty">
+            <div class="empty-icon-container">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <h3>Waiting for Inputs</h3>
+            <p>Provide the property dimensions, location, and condition parameters in the form and click prediction to run our Random Forest Valuation pipeline.</p>
+        </div>
+        
+        <!-- Loading state overlay -->
+        <div class="results-loading-state glass" id="results-loading">
+            <div class="spinner-container">
+                <div class="spinner double-ring"></div>
+            </div>
+            <h3>Generating ML Estimation...</h3>
+            <p class="loading-subtitle" id="loading-step-text">Processing inputs...</p>
+        </div>
+        
+        <!-- Value Prediction Result Output -->
+        <div class="results-value-card glass" id="results-success">
+            <div class="success-header">
+                <span class="prediction-tag">AI Valuation Summary</span>
+                <span class="confidence-tag"><i class="fa-solid fa-circle-check"></i> High Confidence</span>
+            </div>
+            
+            <div class="price-output-box">
+                <span class="price-label">Estimated Property Price</span>
+                <h1 class="main-predicted-price" id="res-price">₹ --</h1>
+            </div>
+            
+            <div class="valuation-breakdown">
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Unit Value Rate</span>
+                    <strong class="breakdown-value" id="res-rate">₹ -- / sqft</strong>
+                </div>
+                <div class="breakdown-divider"></div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Expected Value Range</span>
+                    <strong class="breakdown-value" id="res-range">₹ --</strong>
+                </div>
+            </div>
+            
+            <div class="model-details-alert">
+                <i class="fa-solid fa-circle-info model-info-icon"></i>
+                <div class="model-info-text">
+                    This estimation is derived from regional price density indicators, builder premiums, age degradation scales, and localized micro-market patterns.
+                </div>
+            </div>
+            
+            <!-- Valuation Key Factors -->
+            <div class="valuation-factors-section">
+                <h4 class="factors-title">Valuation Drivers Analysis</h4>
+                <div class="factors-list" id="res-factors-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- Similar Properties in same locality -->
+            <div class="similar-properties-section">
+                <h4 class="similar-title">Comparable Regional Listings</h4>
+                <div class="similar-list" id="res-similar-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize prediction dynamic dropdowns on load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof initPredictor === 'function') {
+            initPredictor();
+        }
+    });
+</script>
+{% endblock %}

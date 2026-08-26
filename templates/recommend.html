@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}AI Recommendations | AuraHome AI{% endblock %}
+
+{% block content %}
+<div class="recommendations-layout animated fadeIn">
+    <!-- Configuration Form -->
+    <div class="pref-card-container glass">
+        <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-thumbs-up"></i> AI Recommendation Matcher</h2>
+            <p class="card-subtitle">Define your specific investment or living goals to search and score suitable properties</p>
+        </div>
+        
+        <form id="recommendation-form" class="pref-form">
+            <!-- Purpose Choice -->
+            <div class="form-group full-width-group">
+                <label class="form-label">Primary Goal / Purpose *</label>
+                <div class="button-toggle-group">
+                    <input type="radio" id="purpose-living" name="purpose" value="Living" checked>
+                    <label for="purpose-living"><i class="fa-solid fa-house-user"></i> Living (Focus: Comfort, Age, Furnishing)</label>
+                    
+                    <input type="radio" id="purpose-investment" name="purpose" value="Investment">
+                    <label for="purpose-investment"><i class="fa-solid fa-chart-line"></i> Investment (Focus: Rate/SqFt, Location Multiplier)</label>
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <!-- City -->
+                <div class="form-group">
+                    <label for="recommend-city" class="form-label">City *</label>
+                    <div class="select-container">
+                        <select id="recommend-city" name="city" required>
+                            <option value="" disabled selected>Select City</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Delhi NCR">Delhi NCR</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Chennai">Chennai</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Locality -->
+                <div class="form-group">
+                    <label for="recommend-locality" class="form-label">Preferred Locality</label>
+                    <div class="select-container">
+                        <select id="recommend-locality" name="locality" disabled>
+                            <option value="">All Localities</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Budget (Lakhs) -->
+                <div class="form-group">
+                    <label for="recommend-budget" class="form-label">Max Budget (Lakhs) *</label>
+                    <input type="number" id="recommend-budget" name="budget" placeholder="e.g. 150" min="10" max="2000" class="text-input" required>
+                </div>
+                
+                <!-- Property Type -->
+                <div class="form-group">
+                    <label for="recommend-type" class="form-label">Property Type</label>
+                    <div class="select-container">
+                        <select id="recommend-type" name="property_type">
+                            <option value="">Any Type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Independent House">Independent House</option>
+                            <option value="Penthouse">Penthouse</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- BHK -->
+                <div class="form-group">
+                    <label for="recommend-bhk" class="form-label">Preferred Bedrooms (BHK)</label>
+                    <div class="select-container">
+                        <select id="recommend-bhk" name="bhk">
+                            <option value="">Any BHK</option>
+                            <option value="1">1 BHK</option>
+                            <option value="2">2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4 BHK</option>
+                            <option value="5">5+ BHK</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Min Area -->
+                <div class="form-group">
+                    <label for="recommend-area" class="form-label">Minimum Area (Sq. Ft.)</label>
+                    <input type="number" id="recommend-area" name="min_area" placeholder="e.g. 1000" min="200" max="10000" class="text-input">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full-width btn-large" id="btn-recommend">
+                <i class="fa-solid fa-robot"></i> Find AI Recommendations
+            </button>
+        </form>
+    </div>
+    
+    <!-- Recommendations Output Panel -->
+    <div class="recommendations-results-panel">
+        <!-- Empty / Welcome state -->
+        <div class="results-empty-state glass active" id="recommend-empty">
+            <div class="empty-icon-container">
+                <i class="fa-solid fa-thumbs-up"></i>
+            </div>
+            <h3>Identify Your Target Property</h3>
+            <p>Set your region, pricing limit, and size specifications. Our AI will rank matching properties and write custom briefs detailing why each listing meets your objectives.</p>
+        </div>
+        
+        <!-- Loading state overlay -->
+        <div class="results-loading-state glass" id="recommend-loading">
+            <div class="spinner-container">
+                <div class="spinner double-ring"></div>
+            </div>
+            <h3>Scoring Regional Listings...</h3>
+            <p class="loading-subtitle" id="recommend-step-text">Evaluating properties based on your goal...</p>
+        </div>
+        
+        <!-- Value Prediction Result Output -->
+        <div class="recommendations-container" id="recommend-success" style="display:none;">
+            <h3 class="results-grid-title"><i class="fa-solid fa-list-check"></i> Top AI Matched Properties</h3>
+            <div class="recommendations-list" id="recommendations-list-container">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize predictor dynamic dropdowns on load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof initRecommendations === 'function') {
+            initRecommendations();
+        }
+    });
+</script>
+{% endblock %}
